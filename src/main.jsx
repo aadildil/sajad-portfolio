@@ -18,7 +18,7 @@ const career = [
 ];
 function App(){
   return <main className="page">
-    <header className="topbar"><a className="brand" href="#top" aria-label="Sajad home"><span>S</span><b>R</b> SAJAD</a><a className="availability" href={`mailto:${profile.email}`}>AVAILABLE FOR WORK <i/></a></header>
+    <header className="topbar"><a className="brand" href="#top" aria-label="Sajad home">SAJAD</a><a className="availability" href={`mailto:${profile.email}`}>AVAILABLE FOR WORK <i/></a></header>
     <section className="intro" id="top"><p>MULTIDISCIPLINARY CREATIVE DESIGNER / INDIA</p><h1>I MAKE IDEAS LOOK AND FEEL DIFFERENT.</h1></section>
     <section className="hero" aria-label="Design, create, inspire"><div className="hero-words"><span className="design">Design.</span><span className="create">Create<span className="period">.</span></span><span className="inspire">Inspire.</span></div><div className="portrait-glow"/><img className="portrait" src="/assets/sajad-portrait.png" alt="Portrait of Sajad Rahman"/></section>
     <section className="about"><h2>ABOUT ME</h2><p>I'm Sajad Rahman, a creative designer specializing in brand identity, graphic design, and digital experiences</p><h3>CREATIVITY WITH PURPOSE.</h3><p>I believe great design is more than aesthetics. It's about solving problems, communicating ideas and<br className="desktop"/> creating memorable experiences.</p></section>
@@ -29,7 +29,7 @@ function App(){
       <section className="career"><h2>CAREER JOURNEY</h2><ul>{career.map(([role,place])=><li key={place}><span>{role}</span><small>{place}</small></li>)}</ul></section>
       <section className="social"><h2>BEHANCE AND SOCIAL INTEGRATION</h2><div className="actions"><a className="pill lime" href={profile.behance} target="_blank" rel="noreferrer"><b>Bē</b> Explore My Work <ArrowUpRight size={17}/></a><a className="pill light" href={profile.resume} download><Download size={16}/> Download Resume</a><a className="pill lime" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> Let’s Connect <ArrowUpRight size={17}/></a></div></section>
     </section>
-    <footer className="footer"><div className="footer-copy"><p>HAVE A PROJECT IN MIND?</p><h2>LET'S CREATE SOMETHING GREAT.</h2><span>SAJAD RAHMAN · CREATIVE DESIGNER</span></div><img src="/assets/footer-hands.png" alt="Chrome hands reaching toward a lime star"/></footer>
+    <footer className="footer"><div className="footer-copy"><p>HAVE A PROJECT IN MIND?</p><h2>LET'S CREATE SOMETHING GREAT.</h2><span>SAJAD RAHMAN · CREATIVE DESIGNER</span></div></footer>
     <a className="mail-fab" href={`mailto:${profile.email}`} aria-label="Email Sajad"><BriefcaseBusiness size={18}/></a>
   </main>
 }
