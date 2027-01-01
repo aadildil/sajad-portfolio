@@ -31,3 +31,79 @@
   .portrait-glow{width:58vw;height:205px;right:-10%;top:78px;filter:blur(34px);opacity:.9}
   .portrait{height:320px;width:auto;max-width:100%;right:0;top:0;object-fit:contain;object-position:bottom;z-index:0}
 }
+
+/* Final hero corrections: full portrait on mobile and neutral black fade on desktop/mobile. */
+.hero{isolation:isolate;}
+.hero .portrait-glow{z-index:0;}
+.hero .portrait{z-index:1;}
+.hero::after{
+  z-index:2;
+  height:34%;
+  background:linear-gradient(to bottom,
+    rgba(16,16,16,0) 0%,
+    rgba(16,16,16,.72) 48%,
+    #101010 100%);
+}
+.hero-words{z-index:3;}
+
+@media (max-width:700px){
+  .hero{
+    height:390px;
+    overflow:visible;
+    isolation:isolate;
+  }
+  .hero .portrait{
+    height:auto;
+    width:min(76vw, 360px);
+    max-width:none;
+    right:0;
+    left:auto;
+    top:auto;
+    bottom:0;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+  .hero .portrait-glow{
+    width:58vw;
+    height:205px;
+    right:-5%;
+    left:auto;
+    top:78px;
+    filter:blur(34px);
+    opacity:.9;
+  }
+  .hero::after{
+    height:31%;
+    background:linear-gradient(to bottom,
+      rgba(16,16,16,0) 0%,
+      rgba(16,16,16,.78) 52%,
+      #101010 100%);
+  }
+}
+
+/* Black edge fades: keep the portrait and glow naturally contained in the dark page. */
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:24%;
+  background:linear-gradient(to right,rgba(16,16,16,0) 0%,rgba(16,16,16,.72) 72%,#101010 100%);
+  z-index:2;
+  pointer-events:none;
+}
+.hero::after{
+  z-index:2;
+  background:linear-gradient(to bottom,rgba(16,16,16,0) 0%,rgba(16,16,16,.72) 48%,#101010 100%);
+}
+.hero-words{z-index:3;}
+@media(max-width:700px){
+  .hero::before{
+    width:20%;
+    background:linear-gradient(to right,rgba(16,16,16,0) 0%,rgba(16,16,16,.78) 70%,#101010 100%);
+  }
+  .hero::after{
+    background:linear-gradient(to bottom,rgba(16,16,16,0) 0%,rgba(16,16,16,.78) 52%,#101010 100%);
+  }
+}
